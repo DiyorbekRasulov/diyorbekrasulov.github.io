@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diyorbek Rasulov | Software Engineer</title>
+  <meta name="description" content="Diyorbek Rasulov, computer science senior at the University at Buffalo, graduating May 2027. Systems and security projects in C, plus TypeScript and full stack work.">
+  <link rel="canonical" href="https://diyorbekrasulov.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1520" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Diyorbek Rasulov | Software Engineer">
+  <meta property="og:description" content="CS senior at the University at Buffalo, graduating May 2027. Systems and security projects in C.">
+  <meta property="og:url" content="https://diyorbekrasulov.github.io/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Sections">
+      <a class="wordmark" href="#top">DR</a>
+      <ul class="nav-list">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-resume" href="resume.pdf">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-name">
+      <div class="hero-main">
+        <h1 id="hero-name">Diyorbek Rasulov</h1>
+        <p class="lede">
+          Computer science senior at the University at Buffalo. This fall I was a full stack developer on a Scrum
+          team that deployed a fitness app to the course's production server. On my own, I write C: an image parser that reads files
+          someone else made, plus the tests, fuzzers, and detector I used to try to break it.
+        </p>
+        <ul class="actions">
+          <li><a class="button button-primary" href="resume.pdf">Resume</a></li>
+          <li><a class="button" href="mailto:diyorbekxrasulov@gmail.com">Email</a></li>
+          <li><a class="button" href="https://github.com/DiyorbekRasulov">GitHub</a></li>
+          <li><a class="button" href="https://www.linkedin.com/in/diyorbekxrasulov/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <aside class="hero-side" aria-label="At a glance">
+        <ul class="facts">
+          <li>B.S. Computer Science, University at Buffalo, May 2027</li>
+          <li>Looking for new grad roles starting in 2027, and internships open to graduating seniors</li>
+          <li>Most interested in systems, security, and backend work</li>
+          <li>Buffalo, NY and Queens, NY</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+
+      <article class="project" id="wrkt" aria-labelledby="wrkt-title">
+        <header class="project-head">
+          <h3 id="wrkt-title">WRKT fitness app</h3>
+          <p class="meta">CSE 442 Software Engineering, Fall 2026. Student Scrum team, four sprints.</p>
+        </header>
+        <div class="project-body">
+          <p class="summary">
+            A full stack fitness app for logging meals, workouts, water, and weight, with plans, a social feed, and
+            progress charts. I was a full stack developer and owned features from the MySQL migration up to the
+            React UI, deployed to a shared staging server and then the graded production server.
+          </p>
+
+          <h4>What I built</h4>
+          <ul class="points">
+            <li>Meal and workout logging with calories and macros, and editing inside a 14 days back to 30 days ahead window in New York time.</li>
+            <li>Marking workouts complete through a PATCH endpoint, with undo, a day summary, idempotent writes, and no completing a future date.</li>
+            <li>A searchable catalog of 876 preset exercises, and favorite exercises and workouts.</li>
+            <li>A progress tab that charts every completed log of a workout, with heaviest, latest, and change stats in the user's unit.</li>
+          </ul>
+          <p class="after-list">
+            PDO prepared statements only, JSON errors with 400, 401, 404, 405, and 500, and the same input limits in
+            React, PHP, and MySQL <code>CHECK</code> constraints (MySQL's <code>TIME</code> type accepts
+            <code>25:00:00</code>). Abuse tested with spam clicks, huge and negative numbers, script tags, SQL
+            injection, and impossible dates. Fixed two race conditions: newly saved workouts disappearing while the
+            week loaded, and a slow older chart response overwriting a newer one.
+          </p>
+
+          <h4>How the team worked</h4>
+          <p>
+            Each user story was split into database, backend, and frontend cards, each with tests. One branch per
+            card off <code>dev</code>, PRs merged in layer order, one release PR to <code>main</code> per deploy, and
+            weekly demos to project managers covering scope and blockers.
+          </p>
+
+          <div class="bug">
+            <h4>What broke: production was months behind</h4>
+            <p>
+              9 features returned 500 errors on the graded server because its database schema was months behind
+              staging. I wrote a 46 statement catch up migration, dry ran it on a local MySQL copy, backed up the 10
+              affected tables, cleaned 44 orphan rows and 17 duplicates, and checked every column, constraint,
+              index, and foreign key against staging. Every endpoint came back 200. The exercise catalog also had no
+              primary key and held every row three times (2628 rows for 876 exercises), so I deduplicated it,
+              verified it with a checksum, and added a unique key.
+            </p>
+          </div>
+
+          <p class="aside-bug">
+            <strong>Also:</strong> after teammates' features went missing from <code>dev</code>, I checked every PR
+            merged after #140 against the current code, traced which commits removed what, and restored it all in
+            one PR. That brought the frontend test suite from 15 failing to 107 of 107 passing.
+          </p>
+        </div>
+        <aside class="project-side" aria-label="WRKT details">
+          <p class="stack">React 19, Vite, PHP 8 with PDO, MySQL 8, Postman, phpMyAdmin, Chrome DevTools</p>
+          <ul class="facts">
+            <li>200+ manual test cases</li>
+            <li>Took over a departed teammate's cards at the PM's request and rewrote the forgot password backend</li>
+            <li>Found and logged an urgent Explore page bug that exposed every plan creator's email</li>
+          </ul>
+          <p class="side-note">The code is in a private course repository. I am happy to walk through it in an interview.</p>
+        </aside>
+      </article>
+
+      <article class="project" id="stegversity" aria-labelledby="steg-title">
+        <header class="project-head">
+          <h3 id="steg-title">stegversity</h3>
+          <p class="meta">Personal project, 2026. A steganography engine in C, and a detector that tries to catch it.</p>
+        </header>
+        <div class="project-body">
+          <p class="summary">
+            Hides a file or a message in the lowest bits of the color bytes of a BMP or PNG, so no pixel value moves
+            by more than 1 out of 256. Then <code>steg detect</code> runs four tests against any image to guess
+            whether something is hidden in it.
+          </p>
+
+          <figure class="figure">
+            <div class="figure-row">
+              <img src="assets/img/steg-carrier.webp" width="300" height="200" alt="The carrier image, a smooth color gradient 300 by 200 pixels.">
+              <img class="pixelated" src="assets/img/steg-change.png" width="300" height="200" alt="Change map of the same image. It is black except for a band of colored noise along the bottom rows.">
+            </div>
+            <figcaption>
+              Left: the carrier. Right: which bytes changed after hiding 6000 random bytes in it, made with
+              <code>steg diff</code>. The plain encoder fills rows in order from the bottom, and that hard edge is
+              exactly what a detector looks for.
+            </figcaption>
+          </figure>
+
+          <h4>How it works</h4>
+          <ul class="points">
+            <li>A BMP parser that checks every header field before it sizes an allocation, and a PNG path through libpng that checks every chunk length first.</li>
+            <li>A 22 byte payload header (magic number, version, flags, 64 bit length, CRC32), so a damaged or foreign image is rejected before anything is extracted.</li>
+            <li>A keyed mode with no plaintext header. Argon2id and XChaCha20-Poly1305 come from libsodium (I did not write any crypto), and a small Feistel network decides where each bit goes without building an index array.</li>
+            <li>LSB matching: when a low bit needs to change, step the byte up or down by one at random instead of flipping the bit.</li>
+            <li>The same C compiled to WebAssembly for the browser demo. CI checks that its BMPs are byte for byte identical to the native binary's, and its PNGs have identical pixels.</li>
+          </ul>
+
+          <h4>Breaking it with my own detector</h4>
+          <p>ROC AUC at 50% of capacity, on the 150 held out photos of a 300 photo set. 0.5 is a coin flip.</p>
+          <section class="table-wrap" tabindex="0" aria-label="Detection results">
+            <table class="results">
+              <thead>
+                <tr><th scope="col">Encoding</th><th scope="col">Signature</th><th scope="col">Chi-square</th><th scope="col">Prefix scan</th><th scope="col">RS</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Plain</th><td>1.000</td><td>0.622</td><td>0.987</td><td>0.978</td></tr>
+                <tr><th scope="row">Keyed</th><td>0.500</td><td>0.618</td><td>0.734</td><td>0.988</td></tr>
+                <tr><th scope="row">Keyed + matching</th><td>0.500</td><td>0.518</td><td>0.563</td><td>0.500</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <p class="note">
+            Encrypting and scattering the bits did not help against RS (it scored slightly higher), because
+            replacing low bits leaves the same trace wherever they go. LSB matching took it to chance. That means
+            these four tests cannot see it, not that it is undetectable: detectors built for LSB matching exist, and
+            I have not written one.
+          </p>
+
+          <div class="bug">
+            <h4>What broke</h4>
+            <p>
+              Nine parser and format bugs, all written up in the README. The fuzzer found the best one: a 1156 byte
+              PNG declared a text chunk of 2,113,929,251 bytes, and libpng allocated the full declared length before
+              reading it, only noticing the data was missing when the read failed. Now my code walks the chunk
+              lengths itself and refuses any chunk that runs past the end of the file before libpng sees it.
+            </p>
+          </div>
+        </div>
+        <aside class="project-side" aria-label="stegversity details and links">
+          <ul class="project-links">
+            <li><a class="button button-primary" href="https://diyorbekrasulov.github.io/stegversity/">Live demo</a></li>
+            <li><a class="button" href="https://github.com/DiyorbekRasulov/stegversity">Source</a></li>
+          </ul>
+          <p class="stack">C11, Make, libsodium, libpng, Criterion, libFuzzer, Emscripten, TypeScript, GitHub Actions</p>
+          <ul class="facts">
+            <li>141 unit tests, 87% line coverage</li>
+            <li>ASan, UBSan, and Valgrind in CI on every push</li>
+            <li>83 million fuzzed inputs across two 10 minute runs</li>
+          </ul>
+          <ul class="doc-links">
+            <li><a href="https://github.com/DiyorbekRasulov/stegversity/blob/main/docs/DETECTION.md">Detection results</a></li>
+            <li><a href="https://github.com/DiyorbekRasulov/stegversity/blob/main/docs/THREAT_MODEL.md">Threat model</a></li>
+            <li><a href="https://github.com/DiyorbekRasulov/stegversity/blob/main/docs/FORMAT.md">File format spec</a></li>
+          </ul>
+        </aside>
+      </article>
+
+      <article class="project" id="typeversity" aria-labelledby="type-title">
+        <header class="project-head">
+          <h3 id="type-title">typeversity</h3>
+          <p class="meta">Personal project, 2026. A typing trainer that drills the letter pairs that slow you down.</p>
+        </header>
+        <div class="project-body">
+          <p class="summary">
+            Most typing tests give you random words and a WPM number. This one records the timing of every
+            keystroke, works out which letter pairs cost you the most time, and builds drills out of real words
+            that hit those pairs. It also has code snippet and CS definition modes.
+          </p>
+
+          <figure class="figure">
+            <img src="assets/img/typeversity-heatmap.png" width="624" height="265" alt="The stats panel: a keyboard heatmap where slower keys are brighter, with a number on each key, and a table of the weakest letter pairs with their cost, latency, and error rate.">
+            <figcaption>The stats panel after three tests. Every key shows its number, so color is never the only signal.</figcaption>
+          </figure>
+
+          <h4>How it works</h4>
+          <ul class="points">
+            <li>The engine is a pure reducer, (session, input event) to a new session, with no DOM access, which ESLint enforces. Edge cases become short unit tests, and saved sessions can be replayed.</li>
+            <li>Input comes from <code>beforeinput</code> instead of diffing the text box, so paste and autocorrect are blocked and counted, and accents typed through an IME only count when they commit.</li>
+            <li>A built in experiment to check whether the drills actually work. My 10 weakest pairs are split into two matched groups by coin flip and only one group gets drilled, so warm up and general practice cancel out. I tested the analysis against a simulated typist before running it on myself. No results yet, so no numbers here.</li>
+          </ul>
+          <p class="aside-bug">
+            <strong>What broke:</strong> accuracy forgot a mistake as soon as you backspaced over it, so a sloppy run
+            could still score 100%. Now every wrong keystroke counts.
+          </p>
+        </div>
+        <aside class="project-side" aria-label="typeversity details and links">
+          <ul class="project-links">
+            <li><a class="button button-primary" href="https://diyorbekrasulov.github.io/typeversity/">Live demo</a></li>
+            <li><a class="button" href="https://github.com/DiyorbekRasulov/typeversity">Source</a></li>
+          </ul>
+          <p class="stack">TypeScript (strict), Vite, Vitest, ESLint, GitHub Actions, GitHub Pages</p>
+          <ul class="facts">
+            <li>76 unit tests</li>
+            <li>Deploys only when lint, type check, and tests pass</li>
+            <li>Fully usable by keyboard, WCAG AA contrast</li>
+          </ul>
+        </aside>
+      </article>
+
+
+      <article class="project" id="internship-tracker" aria-labelledby="tracker-title">
+        <header class="project-head">
+          <h3 id="tracker-title">Internship Tracker</h3>
+          <p class="meta">Personal project, September 2026.</p>
+        </header>
+        <div class="project-body">
+          <p class="summary">
+            A full stack app for tracking job applications by company, role, link, status, and notes.
+          </p>
+          <h4>What I built</h4>
+          <p>
+            A Flask REST API over SQLite with server side validation and separate 201, 204, 400, and 404
+            responses. I wrote the frontend twice, first in plain JavaScript and then in React, to see what the
+            framework was actually doing for me. 11 pytest tests each run against a throwaway database, and GitHub
+            Actions runs them on every pull request.
+          </p>
+          <p class="aside-bug">
+            <strong>What broke:</strong> two bugs only showed up after deploying. Gunicorn imports the app instead of
+            running it as a script, so my table setup never ran. And Vite bakes environment variables in at build
+            time, so the live site kept calling <code>localhost</code> until I rebuilt it with the production URL.
+          </p>
+        </div>
+        <aside class="project-side" aria-label="Internship Tracker details and links">
+          <ul class="project-links">
+            <li><a class="button button-primary" href="https://internship-tracker-sage-one.vercel.app">Live demo</a></li>
+            <li><a class="button" href="https://github.com/DiyorbekRasulov/internship-tracker">Source</a></li>
+          </ul>
+          <p class="stack">Python, Flask, SQLite, React, Vite, pytest, GitHub Actions, Render, Vercel</p>
+          <p class="side-note">The free backend sleeps when idle, so the first request can take up to a minute.</p>
+        </aside>
+      </article>
+
+      <h3 class="subhead">Smaller and earlier projects</h3>
+      <ul class="earlier">
+        <li>
+          <strong>TechPrep.</strong>
+          Interview flashcards scheduled with the SM-2 spaced repetition algorithm, so the cards you keep missing
+          come back sooner. FastAPI and Next.js, with a CI gate that fails if backend coverage drops under 80%.
+          <a href="https://github.com/DiyorbekRasulov/interview-flashcards">Source</a>
+        </li>
+        <li>
+          <strong>OCaml learning platform.</strong>
+          A team course project that teaches OCaml through guided lessons and exercises. I wrote most of the
+          application logic, ran the team's Git workflow and code reviews, and presented it to the class.
+        </li>
+        <li>
+          <strong>Image steganography web app.</strong>
+          A team course project in JavaScript that hides messages in uploaded images. I added user defined bit
+          orders, which let one hidden message sit inside another, and managed version control for the team.
+        </li>
+        <li>
+          <strong>Autonomous quadcopter, 2023 to 2024.</strong>
+          Helped build a self flying quadcopter. My part was waypoint navigation and obstacle avoidance in Python
+          with DroneKit on a Raspberry Pi, using GPS, an IMU, and ultrasonic sensors.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>C, Python, TypeScript, JavaScript, Java, SQL, PHP, HTML, CSS. Coursework in OCaml, assembly, and Verilog.</dd></div>
+        <div><dt>Systems and testing</dt><dd>GCC, Clang, Make, GDB, Valgrind, AddressSanitizer, UBSan, libFuzzer, Criterion, clang-tidy, pytest, Vitest</dd></div>
+        <div><dt>Libraries and frameworks</dt><dd>React, Vite, PHP with PDO, Flask, FastAPI, Next.js, libsodium, libpng</dd></div>
+        <div><dt>Tools</dt><dd>Git, Linux, GitHub Actions, MySQL, SQLite, Postman, phpMyAdmin, Chrome DevTools, Emscripten, Render, Vercel</dd></div>
+      </dl>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">Work</h2>
+      <div class="job">
+        <h3>After School Counselor, CommonPoint Queens</h3>
+        <p class="meta">Queens, NY. September 2022 to August 2025.</p>
+        <p>
+          Year round during my last year of high school, then every winter and summer break through college.
+          Tutored and supervised students in daily homework sessions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <div class="prose">
+        <p>
+          The bugs I find most interesting are the ones where a program trusts input it should not, like a length
+          field in a file header. That is why stegversity turned into a parser project, and why it got a fuzzer
+          before I called it done.
+        </p>
+        <p>
+          Courses at UB include operating systems, systems programming, computer organization, algorithms, data
+          structures, theory of computation, and software quality. In Fall 2026: software engineering, embedded
+          operating systems, systems security, and machine learning.
+        </p>
+        <p>
+          Outside of code I type over 100 words per minute and solve a Rubik's cube in about 15 seconds.
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <p class="contact-email"><a href="mailto:diyorbekxrasulov@gmail.com">diyorbekxrasulov@gmail.com</a></p>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/diyorbekxrasulov/">LinkedIn</a></li>
+        <li><a href="https://github.com/DiyorbekRasulov">GitHub</a></li>
+        <li><a href="resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Plain HTML and CSS on GitHub Pages. No JavaScript, no trackers, fonts served from this site. Updated December 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
